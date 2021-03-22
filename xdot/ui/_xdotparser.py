@@ -382,6 +382,7 @@ class XDotParser(DotParser):
                 parser = XDotAttrParser(self, attrs[attr], self.broken_backslashes)
                 shapes.extend(parser.parse())
         url = self.decode_attr(attrs, 'URL')
+        # print(f"({id}) found URL {url}")
         tooltip = self.interpret_esc_nl(self.decode_attr(attrs, 'tooltip'))
         node = elements.Node(id, x, y, w, h, shapes, url, tooltip)
         self.node_by_name[id] = node
