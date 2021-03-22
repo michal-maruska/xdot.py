@@ -641,6 +641,7 @@ class Node(Element):
         if self.url is None:
             return None
         if self.is_inside(x, y, radius):
+#            print(f"Node returning url: {self.url}")
             return Url(self, self.url)
         return None
 

@@ -166,6 +166,7 @@ class NullAction(DragAction):
 
 class PanAction(DragAction):
     def start(self):
+        print("start")
         self.dot_widget.get_window().set_cursor(
             Gdk.Cursor.new_for_display(
                 self.dot_widget.get_display(), Gdk.CursorType.FLEUR
