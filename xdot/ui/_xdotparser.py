@@ -384,6 +384,7 @@ class XDotParser(DotParser):
         url = self.decode_attr(attrs, 'URL')
         tooltip = self.interpret_esc_nl(self.decode_attr(attrs, 'tooltip'))
         node = elements.Node(id, x, y, w, h, shapes, url, tooltip)
+        # print(f"({id}) found URL {url}")
         self.node_by_name[id] = node
         if shapes:
             self.nodes.append(node)

@@ -464,6 +464,7 @@ class DotWidget(Gtk.DrawingArea):
             if event.button == 1:
                 url = self.get_url(x, y)
                 if url is not None:
+                    print(f"release on url {url.url}")
                     self.emit('clicked', url.url, event)
                 else:
                     ctrl_held = event.state & Gdk.ModifierType.CONTROL_MASK
