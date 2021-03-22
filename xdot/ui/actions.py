@@ -146,6 +146,7 @@ class NullAction(DragAction):
             x, y = event.x, event.y
         dot_widget = self.dot_widget
 
+        # mmc:
         item = dot_widget.get_url(x, y) or dot_widget.get_jump(x, y)
 
         TooltipContext.reset()
@@ -158,6 +159,7 @@ class NullAction(DragAction):
             )
             dot_widget.set_highlight(item.highlight)
 
+            # mmc:?
             dot_widget.on_hover(dot_widget.get_element(x, y), event, TooltipContext)
         else:
             dot_widget.get_window().set_cursor(None)
