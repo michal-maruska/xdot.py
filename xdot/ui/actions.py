@@ -33,6 +33,10 @@ class DragAction:
         self.startmousey = self.prevmousey = event.y
         self.start()
 
+    def on_unmap_notify(self, event):
+        # do nothing
+        pass
+
     def on_motion_notify(self, event):
         if event.is_hint:
             _window, x, y, _state = event.window.get_device_position(event.device)
@@ -138,7 +142,11 @@ class TooltipContext:
         TooltipContext._tooltip_window.move(x + 15, y + 10)
 
 
+    def on_unmap_notify(self, event):
+        NullAction._tooltip_window.hide()
+
 class NullAction(DragAction):
+
     def on_motion_notify(self, event):
         if event.is_hint:
             _window, x, y, _state = event.window.get_device_position(event.device)
