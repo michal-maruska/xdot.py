@@ -610,7 +610,11 @@ class Node(Element):
         self.y2 = y + 0.5*h
 
         self.url = url
+#        if url:
+#            print(f"Node still having url: {url}")
         self.tooltip = tooltip
+        if tooltip:
+            print(f"Node still having tooltip: {tooltip}")
 
     def is_inside(self, x, y, radius):
         return self.x1 <= x and x <= self.x2 and self.y1 <= y and y <= self.y2
@@ -619,6 +623,7 @@ class Node(Element):
         if self.url is None:
             return None
         if self.is_inside(x, y, radius):
+#            print(f"Node returning url: {self.url}")
             return Url(self, self.url)
         return None
 
