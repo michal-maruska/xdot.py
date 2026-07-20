@@ -1,3 +1,21 @@
+xdot (1.6-1-maruska2) unstable; urgency=medium
+
+  * Provide handler for "clicked" action -- handle gitk:// URL
+  * ci: as part of my organization
+  * d/source: native
+  * Verbose: parser when encouteres URL, Action when starts, chain on click
+  * comments
+  * tooltips?
+  * Improve the signal-handler output
+  * Don't hang on waiting on child reaped
+  * Don't zoom-fit at start, but use 100%
+  * Useless --- don't zoom-fit at start, but use 100%
+  * change the initial zoom?
+  * stop reporting the CHILD signal handling
+  * Hide the tooltips whenever focus is lost -- on_unmap_notify
+
+ -- Michal Maruska <mmaruska@gmail.com>  Mon, 20 Jul 2026 13:43:31 +0200
+
 xdot (1.2-1) unstable; urgency=low
 
   [ Stefano Rivera ]
