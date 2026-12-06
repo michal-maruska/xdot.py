@@ -1,3 +1,23 @@
+xdot (1.7-1-maruska) unstable; urgency=medium
+
+  * Provide handler for "clicked" action -- handle gitk:// URL
+  * d/source: native
+  * Verbose: parser when encouteres URL, Action when starts, chain on click
+  * comments
+  * tooltips?
+  * Improve the signal-handler output
+  * Don't hang on waiting on child reaped
+  * Don't zoom-fit at start, but use 100%
+  * Useless --- don't zoom-fit at start, but use 100%
+  * change the initial zoom?
+  * stop reporting the CHILD signal handling
+  * Hide the tooltips whenever focus is lost -- on_unmap_notify
+  * d/control: build-dep on pybuild-plugin-pyproject
+  * ci: as part of my organization
+  * ci: provide inputs to the build-and-publish workflow
+
+ -- Michal Maruska <mmaruska@gmail.com>  Sun, 06 Dec 2026 17:15:27 +0100
+
 xdot (1.2-1) unstable; urgency=low
 
   [ Stefano Rivera ]
