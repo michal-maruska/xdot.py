@@ -33,6 +33,10 @@ class DragAction:
         self.startmousey = self.prevmousey = event.y
         self.start()
 
+    def on_unmap_notify(self, event):
+        # do nothing
+        pass
+
     def on_motion_notify(self, event):
         if event.is_hint:
             _window, x, y, _state = event.window.get_device_position(event.device)
@@ -138,7 +142,11 @@ class TooltipContext:
         TooltipContext._tooltip_window.move(x + 15, y + 10)
 
 
+    def on_unmap_notify(self, event):
+        NullAction._tooltip_window.hide()
+
 class NullAction(DragAction):
+
     def on_motion_notify(self, event):
         if event.is_hint:
             _window, x, y, _state = event.window.get_device_position(event.device)
@@ -146,6 +154,7 @@ class NullAction(DragAction):
             x, y = event.x, event.y
         dot_widget = self.dot_widget
 
+        # mmc:
         item = dot_widget.get_url(x, y) or dot_widget.get_jump(x, y)
 
         TooltipContext.reset()
@@ -158,6 +167,7 @@ class NullAction(DragAction):
             )
             dot_widget.set_highlight(item.highlight)
 
+            # mmc:?
             dot_widget.on_hover(dot_widget.get_element(x, y), event, TooltipContext)
         else:
             dot_widget.get_window().set_cursor(None)
@@ -166,6 +176,7 @@ class NullAction(DragAction):
 
 class PanAction(DragAction):
     def start(self):
+        print("start")
         self.dot_widget.get_window().set_cursor(
             Gdk.Cursor.new_for_display(
                 self.dot_widget.get_display(), Gdk.CursorType.FLEUR

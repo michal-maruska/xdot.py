@@ -82,6 +82,8 @@ class DotWidget(Gtk.DrawingArea):
         self.connect("scroll-event", self.on_area_scroll_event)
         self.connect("size-allocate", self.on_area_size_allocate)
 
+        self.connect("focus-out-event", self.on_unmap)
+        #self.connect("focus-in-event", self.on_unmap)
         self.connect('key-press-event', self.on_key_press_event)
         self.last_mtime = None
         self.mtime_changed = False
@@ -412,7 +414,9 @@ class DotWidget(Gtk.DrawingArea):
             elif state & modifiers == Gdk.ModifierType.SHIFT_MASK:
                 return actions.ZoomAreaAction
             else:
+                # mmc: left click:
                 return actions.PanAction
+        # mmc: right click!
         return actions.NullAction
 
     def on_area_button_press(self, area, event):
@@ -478,6 +482,7 @@ class DotWidget(Gtk.DrawingArea):
             if event.button == 1:
                 url = self.get_url(x, y)
                 if url is not None:
+                    print(f"release on url {url.url}")
                     self.emit('clicked', url.url, event)
                 else:
                     ctrl_held = event.state & Gdk.ModifierType.CONTROL_MASK
@@ -510,6 +515,11 @@ class DotWidget(Gtk.DrawingArea):
     def on_area_motion_notify(self, area, event):
         self.drag_action.on_motion_notify(event)
         return True
+
+    def on_unmap(self, area, event):
+        self.drag_action.on_unmap_notify(event)
+        return True
+
 
     def on_area_size_allocate(self, area, allocation):
         if self.zoom_to_fit_on_resize:
@@ -758,12 +768,14 @@ class DotWindow(Gtk.Window):
     def set_dotcode(self, dotcode, filename=None):
         if self.dotwidget.set_dotcode(dotcode, filename):
             self.update_title(filename)
-            self.dotwidget.zoom_to_fit()
+            self.dotwidget.zoom_image(1.5)
+            #self.dotwidget.zoom_to_fit()
 
     def set_xdotcode(self, xdotcode, filename=None):
         if self.dotwidget.set_xdotcode(xdotcode):
             self.update_title(filename)
-            self.dotwidget.zoom_to_fit()
+            self.dotwidget.zoom_image(1.0)
+            #self.dotwidget.zoom_to_fit()
 
     def update_title(self, filename=None):
         if filename is None:
