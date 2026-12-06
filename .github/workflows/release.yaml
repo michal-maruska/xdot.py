@@ -6,6 +6,11 @@ on:
       - 'sid/*'
       - 'unstable/*'
   workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Branch, tag or SHA to build'
+        type: string
+        default: 'main'
 
 permissions:
   contents: write
@@ -14,4 +19,7 @@ permissions:
 jobs:
   publish:
     uses: michal-maruska/workflows/.github/workflows/build-and-publish-deb.yml@main
+    with:
+      ref: ${{ inputs.ref || github.ref }}
+      architectures: '["amd64"]'
     secrets: inherit
